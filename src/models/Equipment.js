@@ -4,14 +4,15 @@ const equipmentSchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     description: String,
-    capacity: { type: Number, default: 1 },
+    status: String,
     location: String,
-    status: {
-      type: String,
-      enum: ["available", "maintenance", "out"],
-      default: "available",
-    },
+    capacity: Number,
+
+    //  حقل الكمية الجديدة
+    quantity: { type: Number, required: true, default: 1 },
+
     photoUrl: String,
+    imageFile: String,
   },
   { timestamps: true }
 );

@@ -9,7 +9,7 @@ router.get('/_debug', (req, res) => res.json({ ok: true, scope: 'auth' }));
 
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, role } = req.body;
+    const { name, email, password, role, phone } = req.body; // ✅ أضفنا phone
     if (!email || !password) return res.status(400).json({ error: 'email and password required' });
 
     const passwordHash = await User.hashPassword(password);
@@ -19,7 +19,8 @@ router.post('/register', async (req, res) => {
       name: name || email.split('@')[0],
       email,
       passwordHash,
-      role: finalRole
+      role: finalRole,
+      phone, // ✅ حفظ رقم الهاتف
     });
 
     const token = jwt.sign(
@@ -28,12 +29,22 @@ router.post('/register', async (req, res) => {
       { expiresIn: '7d' }
     );
 
-    res.json({ token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
+    res.json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        phone: user.phone, 
+      },
+    });
   } catch (e) {
     if (e.code === 11000) return res.status(409).json({ error: 'Email already registered' });
     res.status(500).json({ error: 'Server error' });
   }
 });
+
 
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;

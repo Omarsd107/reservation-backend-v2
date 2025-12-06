@@ -9,12 +9,10 @@ router.get("/", async (req, res) => {
   res.json(items);
 });
 
-
 router.post("/", requireAuth, requireRole("admin"), async (req, res) => {
   const item = await Equipment.create(req.body);
   res.status(201).json(item);
 });
-
 
 router.put("/:id", requireAuth, requireRole("admin"), async (req, res) => {
   const updated = await Equipment.findByIdAndUpdate(req.params.id, req.body, {
@@ -22,7 +20,6 @@ router.put("/:id", requireAuth, requireRole("admin"), async (req, res) => {
   });
   res.json(updated);
 });
-
 
 router.delete("/:id", requireAuth, requireRole("admin"), async (req, res) => {
   await Equipment.findByIdAndDelete(req.params.id);
